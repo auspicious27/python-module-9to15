@@ -28,13 +28,19 @@ Har topic ko is format mein explain kiya gaya hai:
 
 | Section | Meaning |
 |---|---|
-| Concept | Topic ka simple meaning |
-| Real-world use | Real life mein kahan use hota hai |
-| Syntax | Python mein kaise likhte hain |
-| Code | Practical runnable example |
-| Output | Code run karne par kya aayega |
-| Line-by-line explanation | Har line ka kaam kya hai |
-| Common mistakes | Beginners generally kahan galti karte hain |
+| 1. Theory Explanation | Topic kya hai, kyu use hota hai, real-world use kya hai |
+| 2. Example Code | Topic ka practical runnable code |
+| 3. Output | Code run karne par kya result aayega |
+| 4. Line-by-Line Explanation | Code ki har line ka simple Hinglish explanation |
+| 5. Common Mistakes | Beginners generally kahan galti karte hain |
+
+Important teaching rule:
+
+```text
+Pehle theory samjhao -> phir code dikhao -> phir har line ka matlab explain karo.
+```
+
+Is document mein har topic ko isi flow mein samjhane ka target hai. Agar aap class mein padha rahe ho, toh pehle concept ka reason batao, phir code run karao, phir line-by-line explain karo.
 
 ---
 
@@ -324,6 +330,476 @@ Example tests:
 Why:
 
 Real users hamesha perfect input nahi dete. Good program galat input ko handle karta hai.
+
+---
+
+# Topic-Wise Required Format - Theory, Example Code, Line Explanation
+
+Is section ka purpose hai ki har important topic ek fixed teaching format mein mile. Aap class mein exactly isi pattern se padha sakte ho:
+
+```text
+1. Theory Explanation
+2. Example Code
+3. Output
+4. Line-by-Line Explanation
+```
+
+---
+
+## Topic 1 - File Write Operation
+
+### Theory Explanation
+
+File write operation ka use tab hota hai jab hume Python se kisi file mein data save karna ho. Agar program close ho jaaye, normal variable ka data delete ho jaata hai. Lekin file mein written data permanently save rehta hai.
+
+Real-world use:
+
+| Example | Explanation |
+|---|---|
+| Student register | Student names file mein save karna |
+| Billing app | Bills history save karna |
+| Notes app | User notes save karna |
+
+Technical point:
+
+`w` mode file ko write mode mein open karta hai. Agar file exist nahi karti toh create hoti hai. Agar file exist karti hai toh old data overwrite ho sakta hai.
+
+### Example Code
+
+```python
+with open("demo.txt", "w") as file:
+    file.write("Hello Python")
+
+print("Data saved.")
+```
+
+### Output
+
+```text
+Data saved.
+```
+
+File content:
+
+```text
+Hello Python
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `with open("demo.txt", "w") as file:` | `demo.txt` file write mode mein open hoti hai. `with` file ko automatically close karega. |
+| 2 | `file.write("Hello Python")` | File ke andar `Hello Python` text write hota hai. |
+| 4 | `print("Data saved.")` | User ko success message show hota hai. |
+
+---
+
+## Topic 2 - File Read Operation
+
+### Theory Explanation
+
+File read operation ka use saved data ko wapas program mein laane ke liye hota hai. Jaise register padhkar student names dekhte hain, waise Python file read karke data screen par show kar sakta hai.
+
+Technical point:
+
+`r` mode file ko read mode mein open karta hai. File exist honi chahiye, warna `FileNotFoundError` aa sakta hai.
+
+### Example Code
+
+```python
+with open("demo.txt", "r") as file:
+    data = file.read()
+
+print(data)
+```
+
+### Output
+
+```text
+Hello Python
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `with open("demo.txt", "r") as file:` | Existing file read mode mein open hoti hai. |
+| 2 | `data = file.read()` | File ka pura content read karke `data` variable mein store hota hai. |
+| 4 | `print(data)` | File se read kiya hua content screen par print hota hai. |
+
+---
+
+## Topic 3 - try except finally
+
+### Theory Explanation
+
+`try-except-finally` ka use error handling ke liye hota hai. Agar code mein error aane ka chance hai, toh us code ko `try` block mein rakhte hain. Error aaye toh `except` block handle karta hai. `finally` block hamesha run hota hai.
+
+Real-world analogy:
+
+ATM mein user wrong input de sakta hai. ATM crash nahi karta, balki message show karta hai. Python mein `except` wahi message system hai.
+
+### Example Code
+
+```python
+try:
+    number = int(input("Enter number: "))
+    print("Number is:", number)
+
+except ValueError:
+    print("Please enter a valid number.")
+
+finally:
+    print("Input process completed.")
+```
+
+### Output Example
+
+```text
+Enter number: abc
+Please enter a valid number.
+Input process completed.
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `try:` | Risky code start hota hai. |
+| 2 | `number = int(input("Enter number: "))` | User input ko integer mein convert karne ki koshish hoti hai. |
+| 3 | `print("Number is:", number)` | Agar input valid hai toh number print hota hai. |
+| 5 | `except ValueError:` | Agar user number ki jagah text enter kare, toh yeh block run hota hai. |
+| 6 | `print("Please enter a valid number.")` | User-friendly error message show hota hai. |
+| 8 | `finally:` | Yeh block error aaye ya na aaye, hamesha chalega. |
+| 9 | `print("Input process completed.")` | Final message print hota hai. |
+
+---
+
+## Topic 4 - Built-in Modules
+
+### Theory Explanation
+
+Built-in modules Python ke ready-made tools hote hain. Inhe install karne ki zaroorat nahi hoti. Bas `import` karke use kar sakte hain.
+
+Real-world analogy:
+
+Module ek toolbox jaisa hai. Agar hume random number chahiye, toh `random` toolbox use karte hain. Agar date/time chahiye, toh `datetime` toolbox use karte hain.
+
+### Example Code
+
+```python
+import random
+import datetime
+
+otp = random.randint(100000, 999999)
+today = datetime.date.today()
+
+print("OTP:", otp)
+print("Date:", today)
+```
+
+### Output Example
+
+```text
+OTP: 482913
+Date: 2026-06-15
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `import random` | Random number generate karne ke liye module import hota hai. |
+| 2 | `import datetime` | Date/time ke liye module import hota hai. |
+| 4 | `otp = random.randint(100000, 999999)` | 6 digit random OTP generate hota hai. |
+| 5 | `today = datetime.date.today()` | Current date get hoti hai. |
+| 7 | `print("OTP:", otp)` | OTP print hota hai. |
+| 8 | `print("Date:", today)` | Date print hoti hai. |
+
+---
+
+## Topic 5 - Custom Modules
+
+### Theory Explanation
+
+Custom module ka matlab apni Python file ko module ki tarah use karna. Agar ek file mein functions likhe hain, toh doosri file mein import karke use kar sakte hain.
+
+Real-world use:
+
+Large project mein saara code ek file mein rakhna messy ho jaata hai. Custom modules code ko organize karte hain.
+
+### Example Code
+
+File 1: `math_tools.py`
+
+```python
+def add(a, b):
+    return a + b
+```
+
+File 2: `main.py`
+
+```python
+import math_tools
+
+result = math_tools.add(10, 5)
+print("Result:", result)
+```
+
+### Output
+
+```text
+Result: 15
+```
+
+### Line-by-Line Explanation
+
+| Code | Explanation |
+|---|---|
+| `def add(a, b):` | `math_tools.py` file mein add function define hota hai. |
+| `return a + b` | Function addition result return karta hai. |
+| `import math_tools` | `main.py` mein custom module import hota hai. |
+| `result = math_tools.add(10, 5)` | Imported module ka add function call hota hai. |
+| `print("Result:", result)` | Final result print hota hai. |
+
+---
+
+## Topic 6 - Classes and Objects
+
+### Theory Explanation
+
+Class ek blueprint hoti hai aur object us blueprint se bana actual item hota hai. Jaise student admission form ka format class hai, aur Aman ka filled form object hai.
+
+Technical point:
+
+Class data aur functions ko ek saath group karti hai. Class ke andar variable ko attribute bolte hain, aur function ko method bolte hain.
+
+### Example Code
+
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def show_name(self):
+        print("Student name:", self.name)
+
+student1 = Student("Aman")
+student1.show_name()
+```
+
+### Output
+
+```text
+Student name: Aman
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `class Student:` | Student blueprint create hota hai. |
+| 2 | `def __init__(self, name):` | Constructor define hota hai, object create hote hi run hota hai. |
+| 3 | `self.name = name` | Current object ke andar name save hota hai. |
+| 5 | `def show_name(self):` | Student ka name show karne ka method. |
+| 6 | `print("Student name:", self.name)` | Object ke andar saved name print hota hai. |
+| 8 | `student1 = Student("Aman")` | Student class ka object create hota hai. |
+| 9 | `student1.show_name()` | Object ka method call hota hai. |
+
+---
+
+## Topic 7 - Inheritance
+
+### Theory Explanation
+
+Inheritance ka matlab ek class doosri class ke features use kar sakti hai. Parent class common features rakhti hai, child class specific features add karti hai.
+
+Real-world example:
+
+Person parent class ho sakti hai. Student aur Teacher child classes ho sakti hain. Dono ke paas name hota hai, lekin student ke paas course aur teacher ke paas subject ho sakta hai.
+
+### Example Code
+
+```python
+class Person:
+    def show_type(self):
+        print("I am a person.")
+
+class Student(Person):
+    def show_role(self):
+        print("I am a student.")
+
+s1 = Student()
+s1.show_type()
+s1.show_role()
+```
+
+### Output
+
+```text
+I am a person.
+I am a student.
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `class Person:` | Parent class create hoti hai. |
+| 2 | `def show_type(self):` | Parent class ka method define hota hai. |
+| 5 | `class Student(Person):` | Student class Person class se inherit kar rahi hai. |
+| 6 | `def show_role(self):` | Student class ka own method define hota hai. |
+| 9 | `s1 = Student()` | Student object create hota hai. |
+| 10 | `s1.show_type()` | Parent class ka method child object se call hota hai. |
+| 11 | `s1.show_role()` | Child class ka method call hota hai. |
+
+---
+
+## Topic 8 - OS Module and File Automation
+
+### Theory Explanation
+
+OS module Python ko operating system ke saath interact karne deta hai. Isse folder create karna, files list karna, path check karna, file rename karna jaise kaam kar sakte hain.
+
+Real-world use:
+
+Downloads folder clean karna, reports folder create karna, files rename karna, backup banana.
+
+### Example Code
+
+```python
+import os
+
+folder = "Reports"
+
+if not os.path.exists(folder):
+    os.mkdir(folder)
+    print("Folder created.")
+else:
+    print("Folder already exists.")
+```
+
+### Output
+
+```text
+Folder created.
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `import os` | OS module import hota hai. |
+| 3 | `folder = "Reports"` | Folder name variable mein store hai. |
+| 5 | `if not os.path.exists(folder):` | Check hota hai folder already exist nahi karta. |
+| 6 | `os.mkdir(folder)` | New folder create hota hai. |
+| 7 | `print("Folder created.")` | Success message show hota hai. |
+| 8 | `else:` | Agar folder already exist karta hai toh else chalega. |
+| 9 | `print("Folder already exists.")` | Duplicate folder create nahi hota. |
+
+---
+
+## Topic 9 - Sending Email using SMTP
+
+### Theory Explanation
+
+SMTP email send karne ka protocol hai. Python ka `smtplib` module SMTP server se connect hota hai aur email send karta hai.
+
+Real-world use:
+
+Class reminder, report email, payment confirmation, attendance alert.
+
+Technical flow:
+
+```text
+Python code -> SMTP server -> Receiver inbox
+```
+
+### Example Code
+
+```python
+import smtplib
+
+sender = "your_email@gmail.com"
+receiver = "receiver@gmail.com"
+message = "Hello from Python"
+
+with smtplib.SMTP("smtp.gmail.com", 587) as server:
+    server.starttls()
+    server.login(sender, "app_password")
+    server.sendmail(sender, receiver, message)
+
+print("Email sent.")
+```
+
+### Output
+
+```text
+Email sent.
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `import smtplib` | Email send karne ke liye SMTP module import hota hai. |
+| 3 | `sender = "your_email@gmail.com"` | Sender email store hota hai. Real project mein environment variable use karna better hai. |
+| 4 | `receiver = "receiver@gmail.com"` | Receiver email store hota hai. |
+| 5 | `message = "Hello from Python"` | Email body/message store hota hai. |
+| 7 | `with smtplib.SMTP("smtp.gmail.com", 587) as server:` | Gmail SMTP server se connection create hota hai. |
+| 8 | `server.starttls()` | Connection secure hota hai. |
+| 9 | `server.login(sender, "app_password")` | Sender account login hota hai. |
+| 10 | `server.sendmail(sender, receiver, message)` | Email send hoti hai. |
+| 12 | `print("Email sent.")` | Success message print hota hai. |
+
+Security note:
+
+Password code mein direct mat likho. `os.getenv()` use karo.
+
+---
+
+## Topic 10 - Handling Credentials Securely
+
+### Theory Explanation
+
+Credentials secret information hoti hai, jaise password, API key, auth token. Inhe code mein direct likhna risky hai, especially agar code GitHub par push hota hai.
+
+Good practice:
+
+Use environment variables.
+
+### Example Code
+
+```python
+import os
+
+email = os.getenv("SENDER_EMAIL")
+password = os.getenv("SENDER_PASSWORD")
+
+if email is None or password is None:
+    print("Credentials missing.")
+else:
+    print("Credentials loaded safely.")
+```
+
+### Output
+
+```text
+Credentials loaded safely.
+```
+
+### Line-by-Line Explanation
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `import os` | Environment variables read karne ke liye OS module import hota hai. |
+| 3 | `email = os.getenv("SENDER_EMAIL")` | Sender email environment variable se read hota hai. |
+| 4 | `password = os.getenv("SENDER_PASSWORD")` | Password environment variable se read hota hai. |
+| 6 | `if email is None or password is None:` | Check hota hai credentials set hain ya missing. |
+| 7 | `print("Credentials missing.")` | Missing credentials ke liye message. |
+| 8 | `else:` | Agar credentials available hain toh else chalega. |
+| 9 | `print("Credentials loaded safely.")` | Safe loading confirmation print hota hai. |
 
 ---
 
