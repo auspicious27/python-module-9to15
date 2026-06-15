@@ -1,0 +1,2267 @@
+# Python Modules 9 to 15 - Complete Hinglish Notes
+
+File Handling, Exception Handling, Modules, OOP, Automation, Communication and CLI Capstone Project
+
+Language style: Simple English with clear Hinglish explanation.
+
+Goal: Is document ko padhkar learner concept samajh sake, code run kar sake, output samajh sake, aur har project ko explain bhi kar sake.
+
+---
+
+# Index - Kya Kya Seekhoge
+
+| Module | Topic | Main Learning |
+|---|---|---|
+| Module 9 | File Handling | Files read/write/append, file modes, data storage, Student Record File System |
+| Module 10 | Exception Handling | `try`, `except`, `finally`, error handling techniques |
+| Module 11 | Modules and Libraries | Built-in modules, custom modules |
+| Module 12 | Object-Oriented Programming | Classes, objects, constructors, inheritance, encapsulation, Bank Account System |
+| Module 13 | Python Automation Basics | OS module, file automation, system commands, Bulk File Organizer |
+| Module 14 | Communication using Python | Email, SMS APIs, WhatsApp messages, secure credentials, Notification Sender |
+| Module 15 | Capstone Project | Student Management System using OOP and file handling |
+
+---
+
+# How to Read This Document
+
+Har topic ko is format mein explain kiya gaya hai:
+
+| Section | Meaning |
+|---|---|
+| Concept | Topic ka simple meaning |
+| Real-world use | Real life mein kahan use hota hai |
+| Syntax | Python mein kaise likhte hain |
+| Code | Practical runnable example |
+| Output | Code run karne par kya aayega |
+| Line-by-line explanation | Har line ka kaam kya hai |
+| Common mistakes | Beginners generally kahan galti karte hain |
+
+---
+
+# Module 9 - File Handling
+
+## Learning Goal
+
+Is module ke baad learner samjhega:
+
+- Python se file kaise create karte hain.
+- File mein data kaise write karte hain.
+- File se data kaise read karte hain.
+- Existing file mein new data kaise append karte hain.
+- File modes ka meaning kya hota hai.
+- Data ko simple text, CSV-style aur JSON-style format mein kaise store karte hain.
+- Student Record File System project kaise banta hai.
+
+---
+
+## 1. File Handling Kya Hoti Hai?
+
+Simple English:
+
+File handling means working with files using Python. We can create files, write data, read data, update data and store records permanently.
+
+Hinglish:
+
+File handling ka matlab hai Python code se files ke saath kaam karna. Normal variable mein data program close hote hi chala jaata hai, lekin file mein save data program close hone ke baad bhi available rehta hai.
+
+Real-world examples:
+
+| Situation | File Handling Use |
+|---|---|
+| Student app | Student records save karna |
+| Billing app | Bill history save karna |
+| Login app | Usernames save karna |
+| Notes app | User notes save karna |
+| Automation | Report files create karna |
+
+---
+
+## 2. File Open Syntax
+
+```python
+file = open("filename.txt", "mode")
+```
+
+Syntax breakdown:
+
+| Part | Meaning |
+|---|---|
+| `open()` | Python ka built-in function jo file open karta hai |
+| `"filename.txt"` | File ka naam |
+| `"mode"` | File kis purpose ke liye open ho rahi hai |
+| `file` | File object, jiske through read/write karte hain |
+
+Important:
+
+File open karne ke baad close karna zaroori hota hai:
+
+```python
+file.close()
+```
+
+Better method:
+
+```python
+with open("filename.txt", "mode") as file:
+    # file operation
+```
+
+`with open()` use karne se file automatically close ho jaati hai.
+
+---
+
+## 3. File Modes
+
+| Mode | Full Form | Meaning |
+|---|---|---|
+| `r` | Read | File read karne ke liye. File exist honi chahiye. |
+| `w` | Write | File mein data write karne ke liye. Old data overwrite ho sakta hai. |
+| `a` | Append | Existing file ke end mein new data add karne ke liye. |
+| `x` | Create | New file create karne ke liye. File already exist hui toh error. |
+| `r+` | Read and Write | Existing file read aur write dono ke liye. |
+| `w+` | Write and Read | File overwrite karke read/write ke liye. |
+| `a+` | Append and Read | End mein data add karne aur read karne ke liye. |
+
+Beginner rule:
+
+| Need | Use |
+|---|---|
+| Data read karna hai | `r` |
+| New file ya overwrite karna hai | `w` |
+| Existing data ke end mein add karna hai | `a` |
+
+---
+
+## 4. Writing Data to a File
+
+Code:
+
+```python
+with open("notes.txt", "w") as file:
+    file.write("Python file handling is easy.")
+
+print("Data written successfully.")
+```
+
+Output:
+
+```text
+Data written successfully.
+```
+
+File content:
+
+```text
+Python file handling is easy.
+```
+
+Line-by-line explanation:
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `with open("notes.txt", "w") as file:` | `notes.txt` file write mode mein open ho rahi hai. Agar file exist nahi karti toh create hogi. Agar exist karti hai toh old data replace ho jayega. |
+| 2 | `file.write("Python file handling is easy.")` | File ke andar text write ho raha hai. |
+| 4 | `print("Data written successfully.")` | User ko confirmation message diya ja raha hai. |
+
+Common mistake:
+
+`w` mode old data delete kar sakta hai. Agar old data preserve karna hai toh `a` mode use karo.
+
+---
+
+## 5. Reading Data from a File
+
+Code:
+
+```python
+with open("notes.txt", "r") as file:
+    data = file.read()
+
+print(data)
+```
+
+Output:
+
+```text
+Python file handling is easy.
+```
+
+Line-by-line explanation:
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `with open("notes.txt", "r") as file:` | File read mode mein open hoti hai. File exist honi chahiye. |
+| 2 | `data = file.read()` | File ka pura content read karke `data` variable mein store hota hai. |
+| 4 | `print(data)` | File ka content screen par print hota hai. |
+
+Common mistake:
+
+Agar file exist nahi karti aur aap `r` mode use karte ho, toh `FileNotFoundError` aayega.
+
+---
+
+## 6. Appending Data to a File
+
+Code:
+
+```python
+with open("notes.txt", "a") as file:
+    file.write("\nNew line added.")
+
+print("New data appended.")
+```
+
+Output:
+
+```text
+New data appended.
+```
+
+File content:
+
+```text
+Python file handling is easy.
+New line added.
+```
+
+Line-by-line explanation:
+
+| Line | Code | Explanation |
+|---|---|---|
+| 1 | `with open("notes.txt", "a") as file:` | File append mode mein open hoti hai. New data file ke end mein add hota hai. |
+| 2 | `file.write("\nNew line added.")` | `\n` new line banata hai. Uske baad text add hota hai. |
+| 4 | `print("New data appended.")` | Success message print hota hai. |
+
+---
+
+## 7. Data Storage Techniques
+
+Python projects mein data multiple formats mein store kar sakte hain.
+
+| Technique | Example | Use Case |
+|---|---|---|
+| Plain text | `Aman is learning Python` | Simple notes |
+| CSV-style | `101,Aman,Python` | Student records |
+| JSON | `{"id": 101, "name": "Aman"}` | Structured data |
+
+CSV-style data beginner projects ke liye easy hota hai.
+
+Example:
+
+```text
+101,Aman,Python
+102,Sara,Flask
+103,Ravi,Automation
+```
+
+Is format mein:
+
+| Part | Meaning |
+|---|---|
+| `101` | Student ID |
+| `Aman` | Student name |
+| `Python` | Course |
+
+---
+
+## Mini Project - Project 5: Student Record File System
+
+## Project Goal
+
+Ek CLI-based Student Record File System banana hai jisme user:
+
+- Student add kar sake.
+- All students display kar sake.
+- Student ID se search kar sake.
+- Data file mein permanently save ho.
+
+CLI ka matlab command line interface. User terminal mein option choose karega.
+
+---
+
+## Project Code
+
+```python
+FILENAME = "students.txt"
+
+def add_student():
+    student_id = input("Enter student ID: ").strip()
+    name = input("Enter student name: ").strip()
+    course = input("Enter course name: ").strip()
+
+    if student_id == "" or name == "" or course == "":
+        print("All fields are required.")
+        return
+
+    with open(FILENAME, "a") as file:
+        file.write(f"{student_id},{name},{course}\n")
+
+    print("Student record added successfully.")
+
+def display_students():
+    try:
+        with open(FILENAME, "r") as file:
+            records = file.readlines()
+
+        if len(records) == 0:
+            print("No student records found.")
+            return
+
+        print("\nStudent Records:")
+        for record in records:
+            student_id, name, course = record.strip().split(",")
+            print(f"ID: {student_id} | Name: {name} | Course: {course}")
+
+    except FileNotFoundError:
+        print("No records file found.")
+
+def search_student():
+    search_id = input("Enter student ID to search: ").strip()
+    found = False
+
+    try:
+        with open(FILENAME, "r") as file:
+            for record in file:
+                student_id, name, course = record.strip().split(",")
+
+                if student_id == search_id:
+                    print(f"Student found: {name} is enrolled in {course}")
+                    found = True
+                    break
+
+        if found == False:
+            print("Student not found.")
+
+    except FileNotFoundError:
+        print("No records file found.")
+
+while True:
+    print("\n===== Student Record File System =====")
+    print("1. Add Student")
+    print("2. Display Students")
+    print("3. Search Student")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ").strip()
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        display_students()
+    elif choice == "3":
+        search_student()
+    elif choice == "4":
+        print("Thank you for using Student Record File System.")
+        break
+    else:
+        print("Invalid choice. Please enter 1 to 4.")
+```
+
+---
+
+## How to Run
+
+Save file:
+
+```text
+student_record_system.py
+```
+
+Run:
+
+```bash
+python student_record_system.py
+```
+
+Sample output:
+
+```text
+===== Student Record File System =====
+1. Add Student
+2. Display Students
+3. Search Student
+4. Exit
+Enter your choice: 1
+Enter student ID: 101
+Enter student name: Aman
+Enter course name: Python
+Student record added successfully.
+```
+
+---
+
+## Project Line-by-Line Explanation
+
+| Code | Detailed Explanation |
+|---|---|
+| `FILENAME = "students.txt"` | File name constant mein store kiya. Agar future mein file ka naam change karna ho toh ek hi jagah change karna padega. |
+| `def add_student():` | Student add karne ke liye function banaya. |
+| `student_id = input(...).strip()` | User se student ID li. `strip()` extra spaces remove karta hai. |
+| `name = input(...).strip()` | User se name liya aur spaces clean kiye. |
+| `course = input(...).strip()` | User se course name liya. |
+| `if student_id == "" or name == "" or course == "":` | Check karta hai ki koi field empty toh nahi. |
+| `print("All fields are required.")` | Empty input ke case mein message show hota hai. |
+| `return` | Function yahin stop ho jaata hai. Empty data file mein save nahi hota. |
+| `with open(FILENAME, "a") as file:` | File append mode mein open hoti hai, taaki new student old records ke end mein add ho. |
+| `file.write(f"{student_id},{name},{course}\n")` | Student record CSV-style line ke form mein save hota hai. |
+| `def display_students():` | Saare records display karne ke liye function. |
+| `try:` | File read karte waqt error aa sakta hai, isliye risky code try block mein hai. |
+| `records = file.readlines()` | File ki saari lines list ke form mein read hoti hain. |
+| `if len(records) == 0:` | Check karta hai file empty hai ya nahi. |
+| `for record in records:` | Har record par loop chalega. |
+| `record.strip().split(",")` | Newline remove hota hai, phir comma ke basis par values separate hoti hain. |
+| `except FileNotFoundError:` | Agar file exist nahi karti toh program crash nahi karega. |
+| `def search_student():` | Student search karne ke liye function. |
+| `found = False` | Starting mein assume kiya student nahi mila. |
+| `if student_id == search_id:` | Current record ka ID user ke search ID se compare hota hai. |
+| `found = True` | Match milne par flag true hota hai. |
+| `break` | Match mil gaya, ab loop continue karne ki zaroorat nahi. |
+| `while True:` | Menu baar-baar show karne ke liye infinite loop. |
+| `choice = input(...).strip()` | User se menu choice li. |
+| `if choice == "1":` | Add student option selected. |
+| `elif choice == "4":` | Exit option selected. |
+| `break` | Loop stop hota hai aur program end hota hai. |
+
+---
+
+# Module 10 - Exception Handling
+
+## Learning Goal
+
+Is module ke baad learner samjhega:
+
+- Error aur exception mein basic difference.
+- `try`, `except`, `finally` ka use.
+- Program crash hone se kaise bachaya jaata hai.
+- User-friendly error messages kaise dete hain.
+- File handling ke saath exception handling ka use.
+
+---
+
+## 1. Exception Handling Kya Hai?
+
+Simple English:
+
+Exception handling means handling runtime errors in a controlled way so that the program does not crash suddenly.
+
+Hinglish:
+
+Program chal raha hota hai aur beech mein error aa jaata hai. Agar error handle nahi kiya, toh program crash ho jaata hai. Exception handling se hum error ko catch karke user ko proper message dikha sakte hain.
+
+Real-world examples:
+
+| Situation | Possible Error |
+|---|---|
+| User number ki jagah text enter kare | `ValueError` |
+| File exist nahi karti | `FileNotFoundError` |
+| Zero se divide kare | `ZeroDivisionError` |
+| API down ho | Request error |
+
+---
+
+## 2. try, except, finally Syntax
+
+```python
+try:
+    risky_code
+except ErrorType:
+    error_message
+finally:
+    cleanup_code
+```
+
+Syntax breakdown:
+
+| Part | Meaning |
+|---|---|
+| `try` | Jahan error aa sakta hai woh code |
+| `except` | Error handle karne ka block |
+| `finally` | Error aaye ya na aaye, yeh block hamesha run hota hai |
+
+---
+
+## 3. Example - Divide Two Numbers
+
+Code:
+
+```python
+try:
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    result = num1 / num2
+    print("Result:", result)
+
+except ValueError:
+    print("Please enter numbers only.")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero.")
+
+finally:
+    print("Program finished.")
+```
+
+Output example 1:
+
+```text
+Enter first number: 10
+Enter second number: 2
+Result: 5.0
+Program finished.
+```
+
+Output example 2:
+
+```text
+Enter first number: 10
+Enter second number: 0
+Cannot divide by zero.
+Program finished.
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `try:` | Risky code start. User wrong input de sakta hai ya zero divide ho sakta hai. |
+| `num1 = int(input(...))` | User input text hota hai. `int()` usko number mein convert karta hai. |
+| `num2 = int(input(...))` | Second number input hota hai. |
+| `result = num1 / num2` | Division perform hoti hai. Agar `num2` zero hai toh error aayega. |
+| `print("Result:", result)` | Result print hota hai agar koi error nahi aaya. |
+| `except ValueError:` | Agar user text enter kare jaise `abc`, toh yeh block chalega. |
+| `except ZeroDivisionError:` | Agar user second number zero de, toh yeh block chalega. |
+| `finally:` | Yeh block hamesha chalega. |
+| `print("Program finished.")` | Final message show hota hai. |
+
+---
+
+## 4. Error Handling Techniques
+
+| Technique | Use |
+|---|---|
+| Specific except | Exact error handle karo |
+| General except | Unknown errors handle karo |
+| Input validation | Error aane se pehle check karo |
+| User-friendly messages | Technical error ko simple message mein show karo |
+| Logging | Error ko file mein save karo |
+
+Better pattern:
+
+```python
+try:
+    age = int(input("Enter age: "))
+
+    if age < 0:
+        print("Age cannot be negative.")
+    else:
+        print("Age:", age)
+
+except ValueError:
+    print("Invalid input. Please enter a valid number.")
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `age = int(input(...))` | User input number mein convert hota hai. |
+| `if age < 0:` | Negative age logically invalid hai, isliye validation. |
+| `except ValueError:` | Agar input number nahi hai toh yeh block run hota hai. |
+
+---
+
+# Module 11 - Modules and Libraries
+
+## Learning Goal
+
+Is module ke baad learner samjhega:
+
+- Module kya hota hai.
+- Library kya hoti hai.
+- Built-in modules kaise use karte hain.
+- Custom module kaise create karte hain.
+- Code ko multiple files mein organize kaise karte hain.
+
+---
+
+## 1. Module Kya Hota Hai?
+
+Simple English:
+
+A module is a Python file that contains reusable code like functions, variables or classes.
+
+Hinglish:
+
+Module basically ek `.py` file hoti hai jisme functions/classes likhe hote hain. Hum us file ko doosri Python file mein import karke use kar sakte hain.
+
+Example:
+
+```text
+math.py, random.py, datetime.py
+```
+
+---
+
+## 2. Built-in Modules
+
+Python ke saath kuch modules already installed aate hain.
+
+| Module | Use |
+|---|---|
+| `math` | Mathematical functions |
+| `random` | Random numbers |
+| `datetime` | Date and time |
+| `os` | Operating system tasks |
+| `sys` | Python system related info |
+
+Example:
+
+```python
+import math
+import random
+import datetime
+
+print(math.sqrt(25))
+print(random.randint(1, 10))
+print(datetime.datetime.now())
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `import math` | Math module import hota hai. |
+| `import random` | Random module import hota hai. |
+| `import datetime` | Date/time module import hota hai. |
+| `math.sqrt(25)` | 25 ka square root calculate hota hai. |
+| `random.randint(1, 10)` | 1 se 10 ke beech random number generate hota hai. |
+| `datetime.datetime.now()` | Current date and time return hota hai. |
+
+---
+
+## 3. Creating Custom Modules
+
+Step 1: Create file `calculator.py`
+
+```python
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+```
+
+Step 2: Create file `main.py`
+
+```python
+import calculator
+
+print(calculator.add(10, 5))
+print(calculator.subtract(10, 5))
+```
+
+Output:
+
+```text
+15
+5
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `def add(a, b):` | Custom module ke andar add function define hua. |
+| `return a + b` | Addition result return hota hai. |
+| `import calculator` | `calculator.py` file module ke form mein import hoti hai. |
+| `calculator.add(10, 5)` | Imported module ke add function ko call kiya gaya. |
+
+Important:
+
+`calculator.py` aur `main.py` same folder mein hone chahiye.
+
+---
+
+# Module 12 - Object-Oriented Programming
+
+## Learning Goal
+
+Is module ke baad learner samjhega:
+
+- Class kya hoti hai.
+- Object kya hota hai.
+- Constructor ka use.
+- Inheritance ka concept.
+- Encapsulation ka concept.
+- Bank Account System project.
+
+---
+
+## 1. OOP Kya Hai?
+
+Simple English:
+
+Object-Oriented Programming is a way of writing code using classes and objects.
+
+Hinglish:
+
+OOP mein hum real-world cheezon ko class aur object ke form mein represent karte hain.
+
+Example:
+
+| Real World | OOP |
+|---|---|
+| Student form design | Class |
+| Aman ka student record | Object |
+| Name, age, course | Attributes |
+| Display details | Method |
+
+---
+
+## 2. Classes and Objects
+
+Code:
+
+```python
+class Student:
+    def __init__(self, name, course):
+        self.name = name
+        self.course = course
+
+    def show_details(self):
+        print(f"Name: {self.name}")
+        print(f"Course: {self.course}")
+
+student1 = Student("Aman", "Python")
+student1.show_details()
+```
+
+Output:
+
+```text
+Name: Aman
+Course: Python
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `class Student:` | Student naam ki class create hoti hai. Class blueprint hoti hai. |
+| `def __init__(self, name, course):` | Constructor. Object create hote hi automatically run hota hai. |
+| `self.name = name` | Object ke andar name save hota hai. |
+| `self.course = course` | Object ke andar course save hota hai. |
+| `def show_details(self):` | Method define hota hai. Method class ke andar function hota hai. |
+| `student1 = Student("Aman", "Python")` | Student class ka object create hota hai. |
+| `student1.show_details()` | Object ka method call hota hai. |
+
+---
+
+## 3. Inheritance
+
+Inheritance ka matlab ek class doosri class ke features inherit kar sakti hai.
+
+Code:
+
+```python
+class Person:
+    def show_person(self):
+        print("I am a person.")
+
+class Student(Person):
+    def show_student(self):
+        print("I am a student.")
+
+s1 = Student()
+s1.show_person()
+s1.show_student()
+```
+
+Output:
+
+```text
+I am a person.
+I am a student.
+```
+
+Explanation:
+
+| Code | Explanation |
+|---|---|
+| `class Person:` | Parent class define hui. |
+| `class Student(Person):` | Student class Person class se inherit kar rahi hai. |
+| `s1.show_person()` | Parent class ka method child object se call ho raha hai. |
+| `s1.show_student()` | Child class ka own method call ho raha hai. |
+
+---
+
+## 4. Encapsulation
+
+Encapsulation ka matlab data ko controlled access dena. Python mein private-like variable ke liye double underscore use kar sakte hain.
+
+Code:
+
+```python
+class Account:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def show_balance(self):
+        print("Balance:", self.__balance)
+
+account = Account(5000)
+account.show_balance()
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `self.__balance = balance` | Double underscore variable ko class ke bahar direct access se protect karta hai. |
+| `show_balance()` | Balance ko controlled way mein show karta hai. |
+
+---
+
+## Mini Project - Project 6: Bank Account System
+
+## Project Code
+
+```python
+class BankAccount:
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Deposit amount must be positive.")
+            return
+
+        self.__balance += amount
+        print("Amount deposited successfully.")
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Withdrawal amount must be positive.")
+            return
+
+        if amount <= self.__balance:
+            self.__balance -= amount
+            print("Withdrawal successful.")
+        else:
+            print("Insufficient balance.")
+
+    def check_balance(self):
+        print(f"{self.account_holder}, your balance is {self.__balance}")
+
+account = BankAccount("Aman", 5000)
+account.deposit(2000)
+account.withdraw(1000)
+account.check_balance()
+```
+
+Output:
+
+```text
+Amount deposited successfully.
+Withdrawal successful.
+Aman, your balance is 6000
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `class BankAccount:` | Bank account ka blueprint create hua. |
+| `__init__` | Constructor account holder aur balance set karta hai. |
+| `self.account_holder = account_holder` | Account holder ka naam object ke andar save hota hai. |
+| `self.__balance = balance` | Balance private-like variable ke form mein save hota hai. |
+| `deposit(self, amount)` | Deposit method amount receive karta hai. |
+| `if amount <= 0:` | Negative ya zero deposit allowed nahi. |
+| `self.__balance += amount` | Balance mein amount add hota hai. |
+| `withdraw(self, amount)` | Withdrawal method amount receive karta hai. |
+| `if amount <= self.__balance:` | Check karta hai sufficient balance hai ya nahi. |
+| `self.__balance -= amount` | Amount balance se minus hota hai. |
+| `check_balance(self)` | Current balance show karta hai. |
+
+---
+
+# Module 13 - Python Automation Basics
+
+## Learning Goal
+
+Is module ke baad learner samjhega:
+
+- OS module ka use.
+- File/folder automation.
+- System commands run karna.
+- Bulk File Organizer project.
+
+---
+
+## 1. OS Module
+
+`os` module operating system ke saath interact karne ke liye use hota hai.
+
+Common functions:
+
+| Function | Use |
+|---|---|
+| `os.getcwd()` | Current folder path |
+| `os.listdir()` | Folder ke files list karna |
+| `os.mkdir()` | Folder create karna |
+| `os.path.exists()` | File/folder exist karta hai ya nahi |
+| `os.rename()` | File rename/move karna |
+
+Example:
+
+```python
+import os
+
+print("Current folder:", os.getcwd())
+print("Files:", os.listdir())
+```
+
+Explanation:
+
+| Code | Explanation |
+|---|---|
+| `import os` | OS module import hota hai. |
+| `os.getcwd()` | Current working directory return karta hai. |
+| `os.listdir()` | Current folder ke files/folders list karta hai. |
+
+---
+
+## 2. File Automation
+
+Example - Folder create karna:
+
+```python
+import os
+
+folder_name = "Reports"
+
+if os.path.exists(folder_name):
+    print("Folder already exists.")
+else:
+    os.mkdir(folder_name)
+    print("Folder created.")
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `folder_name = "Reports"` | Folder ka naam variable mein store hai. |
+| `os.path.exists(folder_name)` | Check karta hai folder already hai ya nahi. |
+| `os.mkdir(folder_name)` | Folder create karta hai. |
+
+---
+
+## 3. Running System Commands
+
+Python se system commands run karne ke liye `subprocess` module use karna better hai.
+
+Code:
+
+```python
+import subprocess
+
+result = subprocess.run(["echo", "Hello from Python"], capture_output=True, text=True)
+print(result.stdout)
+```
+
+Explanation:
+
+| Code | Explanation |
+|---|---|
+| `import subprocess` | System commands run karne ke liye module import hota hai. |
+| `subprocess.run(...)` | Command run karta hai. |
+| `capture_output=True` | Command ka output capture karta hai. |
+| `text=True` | Output ko string format mein return karta hai. |
+
+---
+
+## Mini Project - Project 7: Bulk File Organizer
+
+## Project Goal
+
+Ek folder ke andar files ko extension ke basis par separate folders mein organize karna.
+
+Example:
+
+```text
+photo.jpg -> Images
+notes.txt -> TextFiles
+report.pdf -> PDFs
+```
+
+Project code:
+
+```python
+import os
+import shutil
+
+source_folder = input("Enter folder path: ").strip()
+
+file_types = {
+    "Images": [".jpg", ".jpeg", ".png", ".gif"],
+    "Documents": [".pdf", ".docx", ".txt"],
+    "PythonFiles": [".py"],
+    "Others": []
+}
+
+if not os.path.exists(source_folder):
+    print("Folder does not exist.")
+else:
+    for filename in os.listdir(source_folder):
+        file_path = os.path.join(source_folder, filename)
+
+        if os.path.isfile(file_path):
+            moved = False
+
+            for folder_name, extensions in file_types.items():
+                if any(filename.lower().endswith(ext) for ext in extensions):
+                    target_folder = os.path.join(source_folder, folder_name)
+                    os.makedirs(target_folder, exist_ok=True)
+                    shutil.move(file_path, os.path.join(target_folder, filename))
+                    moved = True
+                    break
+
+            if moved == False:
+                target_folder = os.path.join(source_folder, "Others")
+                os.makedirs(target_folder, exist_ok=True)
+                shutil.move(file_path, os.path.join(target_folder, filename))
+
+    print("Files organized successfully.")
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `import os` | Folder/files check karne ke liye OS module. |
+| `import shutil` | Files move/copy karne ke liye shutil module. |
+| `source_folder = input(...).strip()` | User se folder path liya. |
+| `file_types = {...}` | Extension ke basis par category mapping banayi. |
+| `if not os.path.exists(source_folder):` | Folder path valid hai ya nahi check hota hai. |
+| `os.listdir(source_folder)` | Folder ke andar ke files list hote hain. |
+| `os.path.join(...)` | Safe path create karta hai. |
+| `os.path.isfile(file_path)` | Sirf files process hon, folders skip hon. |
+| `moved = False` | Track karta hai file move hui ya nahi. |
+| `file_types.items()` | Har category aur extensions par loop. |
+| `filename.lower().endswith(ext)` | File extension match check hota hai. |
+| `os.makedirs(..., exist_ok=True)` | Target folder create hota hai. Already exist ho toh error nahi. |
+| `shutil.move(...)` | File target folder mein move hoti hai. |
+| `break` | File move ho gayi, ab baaki categories check nahi karni. |
+| `if moved == False:` | Agar extension kisi category se match nahi hua toh Others folder mein move. |
+
+---
+
+# Module 14 - Communication using Python
+
+## Learning Goal
+
+Is module ke baad learner samjhega:
+
+- Python se email kaise bhejte hain.
+- SMS API ka basic use.
+- WhatsApp basic automation ka concept.
+- Credentials secure kaise rakhte hain.
+- Automated Notification Sender project.
+
+---
+
+## 1. Sending Email using SMTP
+
+SMTP ka full form hai Simple Mail Transfer Protocol. Email send karne ke liye use hota hai.
+
+Code:
+
+```python
+import smtplib
+import os
+
+sender_email = os.getenv("SENDER_EMAIL")
+sender_password = os.getenv("SENDER_PASSWORD")
+receiver_email = input("Enter receiver email: ").strip()
+message = input("Enter message: ")
+
+with smtplib.SMTP("smtp.gmail.com", 587) as server:
+    server.starttls()
+    server.login(sender_email, sender_password)
+    server.sendmail(sender_email, receiver_email, message)
+
+print("Email sent successfully.")
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `import smtplib` | Email send karne ke liye SMTP library. |
+| `import os` | Environment variables read karne ke liye. |
+| `os.getenv("SENDER_EMAIL")` | Email environment variable se read hota hai. |
+| `os.getenv("SENDER_PASSWORD")` | Password/app password secure tarike se read hota hai. |
+| `smtplib.SMTP("smtp.gmail.com", 587)` | Gmail SMTP server se connection. |
+| `server.starttls()` | Connection secure hota hai. |
+| `server.login(...)` | Sender email login hota hai. |
+| `server.sendmail(...)` | Email send hoti hai. |
+
+Important:
+
+Gmail ke liye normal password ke bajay App Password use karna hota hai.
+
+---
+
+## 2. Sending SMS using APIs
+
+SMS ke liye Twilio jaisi API use hoti hai.
+
+Install:
+
+```bash
+pip install twilio
+```
+
+Code:
+
+```python
+from twilio.rest import Client
+import os
+
+account_sid = os.getenv("TWILIO_ACCOUNT_SID")
+auth_token = os.getenv("TWILIO_AUTH_TOKEN")
+
+client = Client(account_sid, auth_token)
+
+message = client.messages.create(
+    body="Hello from Python",
+    from_="+1234567890",
+    to="+919999999999"
+)
+
+print("SMS sent:", message.sid)
+```
+
+Explanation:
+
+| Code | Explanation |
+|---|---|
+| `from twilio.rest import Client` | Twilio client class import hoti hai. |
+| `os.getenv(...)` | Credentials environment se read hote hain. |
+| `Client(account_sid, auth_token)` | Twilio API connection create hota hai. |
+| `client.messages.create(...)` | SMS send request create hoti hai. |
+| `body` | SMS ka text. |
+| `from_` | Twilio sender number. |
+| `to` | Receiver number. |
+| `message.sid` | SMS tracking ID. |
+
+---
+
+## 3. Sending WhatsApp Messages
+
+Basic WhatsApp automation ke liye `pywhatkit` use kar sakte hain.
+
+Install:
+
+```bash
+pip install pywhatkit
+```
+
+Code:
+
+```python
+import pywhatkit
+
+phone_number = "+919999999999"
+message = "Hello, this is a Python WhatsApp message."
+
+pywhatkit.sendwhatmsg_instantly(phone_number, message)
+```
+
+Explanation:
+
+| Code | Explanation |
+|---|---|
+| `import pywhatkit` | WhatsApp automation library import hoti hai. |
+| `phone_number` | Receiver WhatsApp number country code ke saath. |
+| `message` | Message text. |
+| `sendwhatmsg_instantly(...)` | WhatsApp Web open karke message send karne ki koshish karta hai. |
+
+Important:
+
+- WhatsApp Web login required hota hai.
+- Internet required hai.
+- Spam messages send nahi karne chahiye.
+
+---
+
+## 4. Handling Credentials Securely
+
+Credentials ka matlab secret information:
+
+- Email password
+- API key
+- Auth token
+- Account SID
+
+Bad practice:
+
+```python
+password = "my_real_password"
+```
+
+Good practice:
+
+```python
+import os
+
+password = os.getenv("APP_PASSWORD")
+```
+
+Why secure?
+
+| Reason | Explanation |
+|---|---|
+| GitHub safety | Secret public nahi hota |
+| Reusable code | Same code different machines par run ho sakta hai |
+| Easy update | Secret change karne ke liye code edit nahi karna |
+
+---
+
+## Mini Project - Project 8: Automated Notification Sender
+
+## Project Goal
+
+Ek menu-based notification sender banana jo user ko choose karne de:
+
+- Email send karna.
+- SMS send karna.
+- WhatsApp message send karna.
+
+Project code:
+
+```python
+import os
+import smtplib
+import pywhatkit
+from twilio.rest import Client
+
+def send_email():
+    sender_email = os.getenv("SENDER_EMAIL")
+    sender_password = os.getenv("SENDER_PASSWORD")
+    receiver_email = input("Receiver email: ").strip()
+    message = input("Message: ")
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        server.starttls()
+        server.login(sender_email, sender_password)
+        server.sendmail(sender_email, receiver_email, message)
+
+    print("Email sent successfully.")
+
+def send_sms():
+    account_sid = os.getenv("TWILIO_ACCOUNT_SID")
+    auth_token = os.getenv("TWILIO_AUTH_TOKEN")
+    twilio_number = os.getenv("TWILIO_PHONE_NUMBER")
+    receiver_number = input("Receiver phone number: ").strip()
+    message_text = input("SMS message: ")
+
+    client = Client(account_sid, auth_token)
+    message = client.messages.create(
+        body=message_text,
+        from_=twilio_number,
+        to=receiver_number
+    )
+
+    print("SMS sent:", message.sid)
+
+def send_whatsapp():
+    phone_number = input("WhatsApp number with country code: ").strip()
+    message = input("WhatsApp message: ")
+    pywhatkit.sendwhatmsg_instantly(phone_number, message)
+    print("WhatsApp message process started.")
+
+while True:
+    print("\n===== Automated Notification Sender =====")
+    print("1. Send Email")
+    print("2. Send SMS")
+    print("3. Send WhatsApp Message")
+    print("4. Exit")
+
+    choice = input("Enter choice: ").strip()
+
+    if choice == "1":
+        send_email()
+    elif choice == "2":
+        send_sms()
+    elif choice == "3":
+        send_whatsapp()
+    elif choice == "4":
+        print("Exiting notification sender.")
+        break
+    else:
+        print("Invalid choice.")
+```
+
+Line-by-line explanation:
+
+| Code | Explanation |
+|---|---|
+| `import os` | Environment variables read karne ke liye. |
+| `import smtplib` | Email send karne ke liye. |
+| `import pywhatkit` | WhatsApp automation ke liye. |
+| `from twilio.rest import Client` | Twilio SMS API ke liye. |
+| `def send_email():` | Email send karne ka separate function. |
+| `os.getenv(...)` | Credentials code mein hard-code nahi kiye. |
+| `with smtplib.SMTP(...) as server:` | SMTP server se secure connection. |
+| `def send_sms():` | SMS send karne ka function. |
+| `Client(account_sid, auth_token)` | Twilio client create hota hai. |
+| `client.messages.create(...)` | SMS send hota hai. |
+| `def send_whatsapp():` | WhatsApp send process ka function. |
+| `while True:` | Menu baar-baar show hota hai. |
+| `choice == "1"` | Email option selected. |
+| `break` | Exit option selected hone par loop stop. |
+
+---
+
+# Module 15 - Capstone Project: Student Management System CLI-Based
+
+## Project Goal
+
+Is capstone project mein previous modules combine honge:
+
+- OOP
+- File handling
+- Exception handling
+- Search/update/delete logic
+- CLI menu
+- Data storage
+
+Features:
+
+- Add new student records.
+- Delete student records.
+- Display all students.
+- Update student details.
+- Search student by ID or name.
+- Store data using file handling.
+- Apply class-based design.
+
+---
+
+## Project Design
+
+| Class | Responsibility |
+|---|---|
+| `Student` | Single student ka data hold karega |
+| `StudentManager` | Add, delete, update, search, display aur file operations handle karega |
+
+Data file:
+
+```text
+students_data.txt
+```
+
+Data format:
+
+```text
+101,Aman,Python,9876543210
+```
+
+Meaning:
+
+| Field | Meaning |
+|---|---|
+| `101` | Student ID |
+| `Aman` | Name |
+| `Python` | Course |
+| `9876543210` | Phone |
+
+---
+
+## Capstone Project Code
+
+```python
+class Student:
+    def __init__(self, student_id, name, course, phone):
+        self.student_id = student_id
+        self.name = name
+        self.course = course
+        self.phone = phone
+
+    def to_line(self):
+        return f"{self.student_id},{self.name},{self.course},{self.phone}\n"
+
+class StudentManager:
+    def __init__(self, filename):
+        self.filename = filename
+
+    def add_student(self):
+        student_id = input("Enter student ID: ").strip()
+        name = input("Enter student name: ").strip()
+        course = input("Enter course: ").strip()
+        phone = input("Enter phone number: ").strip()
+
+        if student_id == "" or name == "" or course == "" or phone == "":
+            print("All fields are required.")
+            return
+
+        student = Student(student_id, name, course, phone)
+
+        with open(self.filename, "a") as file:
+            file.write(student.to_line())
+
+        print("Student added successfully.")
+
+    def display_students(self):
+        try:
+            with open(self.filename, "r") as file:
+                records = file.readlines()
+
+            if len(records) == 0:
+                print("No students found.")
+                return
+
+            print("\nAll Students:")
+            for record in records:
+                student_id, name, course, phone = record.strip().split(",")
+                print(f"ID: {student_id} | Name: {name} | Course: {course} | Phone: {phone}")
+
+        except FileNotFoundError:
+            print("No data file found.")
+
+    def search_student(self):
+        keyword = input("Enter student ID or name to search: ").strip().lower()
+        found = False
+
+        try:
+            with open(self.filename, "r") as file:
+                for record in file:
+                    student_id, name, course, phone = record.strip().split(",")
+
+                    if keyword == student_id.lower() or keyword in name.lower():
+                        print(f"Found: ID: {student_id} | Name: {name} | Course: {course} | Phone: {phone}")
+                        found = True
+
+            if found == False:
+                print("Student not found.")
+
+        except FileNotFoundError:
+            print("No data file found.")
+
+    def delete_student(self):
+        delete_id = input("Enter student ID to delete: ").strip()
+        updated_records = []
+        deleted = False
+
+        try:
+            with open(self.filename, "r") as file:
+                records = file.readlines()
+
+            for record in records:
+                student_id, name, course, phone = record.strip().split(",")
+
+                if student_id == delete_id:
+                    deleted = True
+                else:
+                    updated_records.append(record)
+
+            with open(self.filename, "w") as file:
+                file.writelines(updated_records)
+
+            if deleted:
+                print("Student deleted successfully.")
+            else:
+                print("Student ID not found.")
+
+        except FileNotFoundError:
+            print("No data file found.")
+
+    def update_student(self):
+        update_id = input("Enter student ID to update: ").strip()
+        updated_records = []
+        updated = False
+
+        try:
+            with open(self.filename, "r") as file:
+                records = file.readlines()
+
+            for record in records:
+                student_id, name, course, phone = record.strip().split(",")
+
+                if student_id == update_id:
+                    new_name = input("Enter new name: ").strip()
+                    new_course = input("Enter new course: ").strip()
+                    new_phone = input("Enter new phone: ").strip()
+
+                    updated_student = Student(student_id, new_name, new_course, new_phone)
+                    updated_records.append(updated_student.to_line())
+                    updated = True
+                else:
+                    updated_records.append(record)
+
+            with open(self.filename, "w") as file:
+                file.writelines(updated_records)
+
+            if updated:
+                print("Student updated successfully.")
+            else:
+                print("Student ID not found.")
+
+        except FileNotFoundError:
+            print("No data file found.")
+
+def main():
+    manager = StudentManager("students_data.txt")
+
+    while True:
+        print("\n===== Student Management System =====")
+        print("1. Add Student")
+        print("2. Display Students")
+        print("3. Search Student")
+        print("4. Delete Student")
+        print("5. Update Student")
+        print("6. Exit")
+
+        choice = input("Enter choice: ").strip()
+
+        if choice == "1":
+            manager.add_student()
+        elif choice == "2":
+            manager.display_students()
+        elif choice == "3":
+            manager.search_student()
+        elif choice == "4":
+            manager.delete_student()
+        elif choice == "5":
+            manager.update_student()
+        elif choice == "6":
+            print("Thank you for using Student Management System.")
+            break
+        else:
+            print("Invalid choice. Please enter 1 to 6.")
+
+main()
+```
+
+---
+
+## How to Run
+
+Save:
+
+```text
+student_management_system.py
+```
+
+Run:
+
+```bash
+python student_management_system.py
+```
+
+Sample output:
+
+```text
+===== Student Management System =====
+1. Add Student
+2. Display Students
+3. Search Student
+4. Delete Student
+5. Update Student
+6. Exit
+Enter choice: 1
+Enter student ID: 101
+Enter student name: Aman
+Enter course: Python
+Enter phone number: 9876543210
+Student added successfully.
+```
+
+---
+
+## Capstone Detailed Explanation
+
+| Code | Explanation |
+|---|---|
+| `class Student:` | Single student ke data ka blueprint. |
+| `__init__(self, student_id, name, course, phone)` | Constructor student ke initial values set karta hai. |
+| `self.student_id = student_id` | Student ID object ke andar save hota hai. |
+| `self.name = name` | Name object ke andar save hota hai. |
+| `self.course = course` | Course object ke andar save hota hai. |
+| `self.phone = phone` | Phone object ke andar save hota hai. |
+| `to_line(self)` | Object ke data ko file line format mein convert karta hai. |
+| `class StudentManager:` | Student records manage karne ke liye class. |
+| `self.filename = filename` | Data file ka naam object mein save hota hai. |
+| `add_student(self)` | New student add karne ka method. |
+| `input(...).strip()` | User input leta hai aur extra spaces remove karta hai. |
+| `if student_id == "" ...` | Empty field validation. |
+| `student = Student(...)` | Student class ka object create hota hai. |
+| `with open(self.filename, "a")` | Data file append mode mein open hoti hai. |
+| `file.write(student.to_line())` | Student object ka data file mein save hota hai. |
+| `display_students(self)` | Saare records show karne ka method. |
+| `records = file.readlines()` | File ki saari lines list mein read hoti hain. |
+| `record.strip().split(",")` | Record line ko separate fields mein convert karta hai. |
+| `search_student(self)` | ID ya name se student search karta hai. |
+| `keyword = input(...).lower()` | Search ko case-insensitive banata hai. |
+| `keyword == student_id.lower()` | Exact ID match check. |
+| `keyword in name.lower()` | Name ke andar keyword search. |
+| `delete_student(self)` | Student ID ke basis par record delete karta hai. |
+| `updated_records = []` | Jo records delete nahi honge unko is list mein store karenge. |
+| `deleted = False` | Track karta hai delete hua ya nahi. |
+| `if student_id == delete_id:` | Delete ID match check. |
+| `else: updated_records.append(record)` | Jo record delete nahi hona usko keep karte hain. |
+| `open(self.filename, "w")` | File overwrite mode mein open hoti hai. |
+| `file.writelines(updated_records)` | Updated records wapas file mein save hote hain. |
+| `update_student(self)` | Existing student details update karta hai. |
+| `updated_student = Student(...)` | Updated data ke saath new Student object create hota hai. |
+| `main()` | Program ka starting point. |
+| `manager = StudentManager("students_data.txt")` | Manager object data file ke saath create hota hai. |
+| `while True:` | Menu baar-baar run hota hai. |
+| `choice == "1"` | Add student method call hota hai. |
+| `choice == "6"` | Program exit hota hai. |
+
+---
+
+## Extra Individual Topic Examples - More Practice and Detail
+
+Is section mein har module ke important topics ke 1-2 extra practical examples diye gaye hain. Yeh examples learners ko topic ko real use ke saath samajhne mein help karenge.
+
+---
+
+## Module 9 Extra Examples - File Handling
+
+### Example 1 - Multiple Lines Read Karna
+
+Use case:
+
+Teacher ne file mein students ke naam save kiye hain. Hume saare names line by line read karke print karne hain.
+
+Code:
+
+```python
+with open("students_names.txt", "w") as file:
+    file.write("Aman\n")
+    file.write("Sara\n")
+    file.write("Ravi\n")
+
+with open("students_names.txt", "r") as file:
+    names = file.readlines()
+
+for name in names:
+    print("Student:", name.strip())
+```
+
+Output:
+
+```text
+Student: Aman
+Student: Sara
+Student: Ravi
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `with open("students_names.txt", "w") as file:` | File write mode mein open hoti hai. Agar file nahi hai toh create hogi. Agar file already hai toh old data replace ho jayega. |
+| 2 | `file.write("Aman\n")` | File mein Aman likha ja raha hai. `\n` next line create karta hai. |
+| 3 | `file.write("Sara\n")` | Sara next line mein write hota hai. |
+| 4 | `file.write("Ravi\n")` | Ravi third line mein write hota hai. |
+| 6 | `with open("students_names.txt", "r") as file:` | Same file read mode mein open hoti hai. |
+| 7 | `names = file.readlines()` | `readlines()` file ki saari lines ko list ke form mein return karta hai. |
+| 9 | `for name in names:` | List ke har name par loop chalega. |
+| 10 | `print("Student:", name.strip())` | `strip()` line ke end ka `\n` remove karta hai, phir clean name print hota hai. |
+
+Important:
+
+`read()` pura file content ek string mein deta hai, lekin `readlines()` lines ki list deta hai.
+
+---
+
+### Example 2 - Simple Marks Data Store Karna
+
+Use case:
+
+Student ka name aur marks file mein save karna hai.
+
+Code:
+
+```python
+name = input("Enter student name: ").strip()
+marks = input("Enter marks: ").strip()
+
+with open("marks.txt", "a") as file:
+    file.write(f"{name},{marks}\n")
+
+print("Marks saved successfully.")
+```
+
+Sample output:
+
+```text
+Enter student name: Aman
+Enter marks: 85
+Marks saved successfully.
+```
+
+File content:
+
+```text
+Aman,85
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `name = input("Enter student name: ").strip()` | User se name liya jaata hai. `strip()` extra spaces remove karta hai. |
+| 2 | `marks = input("Enter marks: ").strip()` | User se marks input hota hai. Input string hota hai, file storage ke liye string acceptable hai. |
+| 4 | `with open("marks.txt", "a") as file:` | File append mode mein open hoti hai, taaki old marks delete na hon. |
+| 5 | `file.write(f"{name},{marks}\n")` | Name aur marks comma-separated format mein save hote hain. |
+| 7 | `print("Marks saved successfully.")` | User ko success confirmation milta hai. |
+
+Why useful:
+
+Yahi logic attendance system, marks system aur student records mein use hota hai.
+
+---
+
+## Module 10 Extra Examples - Exception Handling
+
+### Example 1 - Safe Age Input
+
+Use case:
+
+User se age leni hai. Agar user text enter kare, toh program crash nahi hona chahiye.
+
+Code:
+
+```python
+try:
+    age = int(input("Enter your age: "))
+
+    if age < 0:
+        print("Age cannot be negative.")
+    else:
+        print("Your age is:", age)
+
+except ValueError:
+    print("Invalid input. Please enter age in numbers only.")
+```
+
+Output example:
+
+```text
+Enter your age: abc
+Invalid input. Please enter age in numbers only.
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `try:` | Jis code mein error aa sakta hai usko try block mein rakhte hain. |
+| 2 | `age = int(input("Enter your age: "))` | User input ko integer mein convert karne ki koshish hoti hai. Agar user `abc` likhega toh `ValueError` aayega. |
+| 4 | `if age < 0:` | Age negative nahi honi chahiye, isliye logical validation. |
+| 5 | `print("Age cannot be negative.")` | Negative age ke liye user-friendly message. |
+| 6 | `else:` | Agar age valid positive number hai toh else block chalega. |
+| 7 | `print("Your age is:", age)` | Valid age print hoti hai. |
+| 9 | `except ValueError:` | Agar input number mein convert nahi ho paaya, toh yeh block error handle karega. |
+| 10 | `print("Invalid input...")` | Technical error ke bajay simple message show hota hai. |
+
+---
+
+### Example 2 - Safe File Reading
+
+Use case:
+
+File read karni hai, lekin file missing bhi ho sakti hai.
+
+Code:
+
+```python
+try:
+    with open("report.txt", "r") as file:
+        content = file.read()
+        print(content)
+
+except FileNotFoundError:
+    print("report.txt file does not exist.")
+
+finally:
+    print("File read operation completed.")
+```
+
+Output if file missing:
+
+```text
+report.txt file does not exist.
+File read operation completed.
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `try:` | File read risky hai, kyunki file missing ho sakti hai. |
+| 2 | `with open("report.txt", "r") as file:` | File read mode mein open karne ki koshish hoti hai. |
+| 3 | `content = file.read()` | File ka content read hota hai. |
+| 4 | `print(content)` | Content screen par print hota hai. |
+| 6 | `except FileNotFoundError:` | Agar file exist nahi karti toh yeh block run hota hai. |
+| 7 | `print("report.txt file does not exist.")` | User ko simple message milta hai. |
+| 9 | `finally:` | Yeh block error aaye ya na aaye, hamesha run hota hai. |
+| 10 | `print("File read operation completed.")` | Final status message show hota hai. |
+
+---
+
+## Module 11 Extra Examples - Modules and Libraries
+
+### Example 1 - Random OTP Generator
+
+Use case:
+
+Login system mein OTP generate karna.
+
+Code:
+
+```python
+import random
+
+otp = random.randint(100000, 999999)
+print("Your OTP is:", otp)
+```
+
+Output:
+
+```text
+Your OTP is: 483921
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `import random` | Random module import hota hai. Yeh Python ka built-in module hai. |
+| 3 | `otp = random.randint(100000, 999999)` | 100000 se 999999 ke beech ek random integer generate hota hai. Yeh 6 digit OTP jaisa hota hai. |
+| 4 | `print("Your OTP is:", otp)` | Generated OTP screen par print hota hai. |
+
+Note:
+
+Real app mein OTP ko user ko SMS/email se send karte hain aur expiry time bhi set karte hain.
+
+---
+
+### Example 2 - Custom Module for Greetings
+
+Step 1: Create `greetings.py`
+
+```python
+def say_hello(name):
+    return f"Hello {name}, welcome to Python!"
+
+def say_bye(name):
+    return f"Bye {name}, keep practicing!"
+```
+
+Step 2: Create `main.py`
+
+```python
+import greetings
+
+message1 = greetings.say_hello("Aman")
+message2 = greetings.say_bye("Aman")
+
+print(message1)
+print(message2)
+```
+
+Output:
+
+```text
+Hello Aman, welcome to Python!
+Bye Aman, keep practicing!
+```
+
+Line-by-line explanation:
+
+| Code | Detailed Explanation |
+|---|---|
+| `def say_hello(name):` | Custom greeting function define hota hai. Yeh name receive karega. |
+| `return f"Hello {name}..."` | Greeting message return hota hai. |
+| `def say_bye(name):` | Bye message ke liye second function. |
+| `import greetings` | `greetings.py` file ko module ke form mein import kiya. |
+| `greetings.say_hello("Aman")` | Imported module ka function call hota hai. |
+| `print(message1)` | Returned message print hota hai. |
+
+Why useful:
+
+Custom modules se code organized hota hai. Large project mein har feature ki separate file bana sakte hain.
+
+---
+
+## Module 12 Extra Examples - OOP
+
+### Example 1 - Product Class
+
+Use case:
+
+E-commerce app mein product ka name, price aur stock manage karna.
+
+Code:
+
+```python
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    def show_product(self):
+        print(f"Product: {self.name}")
+        print(f"Price: {self.price}")
+        print(f"Stock: {self.stock}")
+
+product1 = Product("Laptop", 55000, 10)
+product1.show_product()
+```
+
+Output:
+
+```text
+Product: Laptop
+Price: 55000
+Stock: 10
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `class Product:` | Product ka blueprint create hota hai. |
+| 2 | `def __init__(self, name, price, stock):` | Constructor object create hote hi name, price aur stock set karega. |
+| 3 | `self.name = name` | Product name object ke andar save hota hai. |
+| 4 | `self.price = price` | Product price save hota hai. |
+| 5 | `self.stock = stock` | Product stock quantity save hoti hai. |
+| 7 | `def show_product(self):` | Product details show karne ke liye method. |
+| 8 | `print(f"Product: {self.name}")` | Product name print hota hai. |
+| 9 | `print(f"Price: {self.price}")` | Product price print hota hai. |
+| 10 | `print(f"Stock: {self.stock}")` | Product stock print hota hai. |
+| 12 | `product1 = Product("Laptop", 55000, 10)` | Product class ka object create hota hai. |
+| 13 | `product1.show_product()` | Object ka method call hota hai. |
+
+---
+
+### Example 2 - Inheritance with Teacher and Person
+
+Use case:
+
+School system mein teacher bhi ek person hai. Person ke common details teacher inherit kar sakta hai.
+
+Code:
+
+```python
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def show_name(self):
+        print("Name:", self.name)
+
+class Teacher(Person):
+    def __init__(self, name, subject):
+        super().__init__(name)
+        self.subject = subject
+
+    def show_subject(self):
+        print("Subject:", self.subject)
+
+teacher1 = Teacher("Mr. Khan", "Python")
+teacher1.show_name()
+teacher1.show_subject()
+```
+
+Output:
+
+```text
+Name: Mr. Khan
+Subject: Python
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `class Person:` | Parent class create hoti hai. |
+| 2 | `def __init__(self, name):` | Person constructor name set karega. |
+| 3 | `self.name = name` | Name object ke andar save hota hai. |
+| 5 | `def show_name(self):` | Name display karne ka method. |
+| 8 | `class Teacher(Person):` | Teacher class Person se inherit kar rahi hai. |
+| 9 | `def __init__(self, name, subject):` | Teacher constructor name aur subject receive karta hai. |
+| 10 | `super().__init__(name)` | Parent class ka constructor call hota hai, taaki name set ho sake. |
+| 11 | `self.subject = subject` | Teacher ka subject save hota hai. |
+| 13 | `def show_subject(self):` | Subject show karne ka method. |
+| 16 | `teacher1 = Teacher("Mr. Khan", "Python")` | Teacher object create hota hai. |
+| 17 | `teacher1.show_name()` | Parent class ka method child object se call hota hai. |
+| 18 | `teacher1.show_subject()` | Teacher class ka own method call hota hai. |
+
+---
+
+## Module 13 Extra Examples - Automation
+
+### Example 1 - Create Multiple Folders Automatically
+
+Use case:
+
+Training class ke liye Week1, Week2, Week3 folders automatically create karne hain.
+
+Code:
+
+```python
+import os
+
+folders = ["Week1", "Week2", "Week3"]
+
+for folder in folders:
+    if not os.path.exists(folder):
+        os.mkdir(folder)
+        print(folder, "created.")
+    else:
+        print(folder, "already exists.")
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `import os` | OS module import hota hai. |
+| 3 | `folders = ["Week1", "Week2", "Week3"]` | Folder names list mein store hain. |
+| 5 | `for folder in folders:` | Har folder name par loop chalega. |
+| 6 | `if not os.path.exists(folder):` | Check karta hai folder already exist nahi karta. |
+| 7 | `os.mkdir(folder)` | Folder create hota hai. |
+| 8 | `print(folder, "created.")` | Success message print hota hai. |
+| 9 | `else:` | Agar folder already hai toh else chalega. |
+| 10 | `print(folder, "already exists.")` | Duplicate folder create nahi hota, message show hota hai. |
+
+---
+
+### Example 2 - Rename Multiple Text Files
+
+Use case:
+
+Reports ko standard naming format dena hai, jaise `report_1.txt`, `report_2.txt`.
+
+Code:
+
+```python
+import os
+
+folder = "Reports"
+counter = 1
+
+for filename in os.listdir(folder):
+    if filename.endswith(".txt"):
+        old_path = os.path.join(folder, filename)
+        new_name = f"report_{counter}.txt"
+        new_path = os.path.join(folder, new_name)
+        os.rename(old_path, new_path)
+        counter += 1
+
+print("Text files renamed successfully.")
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `import os` | File/folder operations ke liye OS module import hota hai. |
+| 3 | `folder = "Reports"` | Jis folder ke files rename karne hain uska naam variable mein store hai. |
+| 4 | `counter = 1` | File numbering 1 se start hogi. |
+| 6 | `for filename in os.listdir(folder):` | Reports folder ke har item par loop chalega. |
+| 7 | `if filename.endswith(".txt"):` | Sirf `.txt` files select hongi. |
+| 8 | `old_path = os.path.join(folder, filename)` | Old file ka complete path create hota hai. |
+| 9 | `new_name = f"report_{counter}.txt"` | New file name generate hota hai. |
+| 10 | `new_path = os.path.join(folder, new_name)` | New file ka complete path create hota hai. |
+| 11 | `os.rename(old_path, new_path)` | File rename hoti hai. |
+| 12 | `counter += 1` | Counter next file ke liye increase hota hai. |
+| 14 | `print("Text files renamed successfully.")` | Final success message. |
+
+---
+
+## Module 14 Extra Examples - Communication
+
+### Example 1 - Check Credentials Before Sending Email
+
+Use case:
+
+Email send karne se pehle check karna hai ki environment variables set hain ya nahi.
+
+Code:
+
+```python
+import os
+
+sender_email = os.getenv("SENDER_EMAIL")
+sender_password = os.getenv("SENDER_PASSWORD")
+
+if sender_email is None or sender_password is None:
+    print("Email credentials are missing.")
+else:
+    print("Credentials found. Email can be sent.")
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `import os` | Environment variables read karne ke liye OS module. |
+| 3 | `sender_email = os.getenv("SENDER_EMAIL")` | Sender email environment se read hota hai. Agar variable missing hai toh `None` milega. |
+| 4 | `sender_password = os.getenv("SENDER_PASSWORD")` | Password/app password environment se read hota hai. |
+| 6 | `if sender_email is None or sender_password is None:` | Check karta hai ki dono credentials available hain ya nahi. |
+| 7 | `print("Email credentials are missing.")` | Agar credentials missing hain toh warning message show hota hai. |
+| 8 | `else:` | Agar dono credentials available hain toh else block chalega. |
+| 9 | `print("Credentials found. Email can be sent.")` | Ready message show hota hai. |
+
+---
+
+### Example 2 - Message Template for Notifications
+
+Use case:
+
+Same notification format multiple students ko send karna.
+
+Code:
+
+```python
+student_name = "Aman"
+course = "Python"
+class_time = "7 PM"
+
+message = f"Hello {student_name}, your {course} class starts at {class_time}."
+
+print(message)
+```
+
+Output:
+
+```text
+Hello Aman, your Python class starts at 7 PM.
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `student_name = "Aman"` | Student name variable mein store hai. |
+| 2 | `course = "Python"` | Course name variable mein store hai. |
+| 3 | `class_time = "7 PM"` | Class timing variable mein store hai. |
+| 5 | `message = f"Hello {student_name}, your {course} class starts at {class_time}."` | f-string se dynamic message create hota hai. Variables ki values sentence mein insert hoti hain. |
+| 7 | `print(message)` | Final message print hota hai. |
+
+Why useful:
+
+Email, SMS aur WhatsApp mein same message template use karke notification send kar sakte hain.
+
+---
+
+## Module 15 Extra Examples - Capstone Helpers
+
+### Example 1 - Convert File Line to Student Object
+
+Use case:
+
+File mein data line format mein hota hai, lekin program mein usko object ke form mein use karna easy hota hai.
+
+Code:
+
+```python
+class Student:
+    def __init__(self, student_id, name, course):
+        self.student_id = student_id
+        self.name = name
+        self.course = course
+
+line = "101,Aman,Python"
+student_id, name, course = line.split(",")
+
+student = Student(student_id, name, course)
+print(student.name)
+```
+
+Output:
+
+```text
+Aman
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `class Student:` | Student object ka blueprint. |
+| 2 | `def __init__(self, student_id, name, course):` | Constructor student ID, name aur course receive karta hai. |
+| 3 | `self.student_id = student_id` | Student ID object mein save hota hai. |
+| 4 | `self.name = name` | Name object mein save hota hai. |
+| 5 | `self.course = course` | Course object mein save hota hai. |
+| 7 | `line = "101,Aman,Python"` | File se aane wali ek sample line. |
+| 8 | `student_id, name, course = line.split(",")` | Comma ke basis par line teen parts mein split hoti hai. |
+| 10 | `student = Student(student_id, name, course)` | Split values se Student object create hota hai. |
+| 11 | `print(student.name)` | Object ke andar stored name print hota hai. |
+
+---
+
+### Example 2 - Validate Student ID Before Saving
+
+Use case:
+
+Student ID empty ya duplicate nahi hona chahiye.
+
+Code:
+
+```python
+existing_ids = ["101", "102", "103"]
+
+student_id = input("Enter student ID: ").strip()
+
+if student_id == "":
+    print("Student ID cannot be empty.")
+elif student_id in existing_ids:
+    print("Student ID already exists.")
+else:
+    print("Student ID is valid.")
+```
+
+Line-by-line explanation:
+
+| Line | Code | Detailed Explanation |
+|---|---|---|
+| 1 | `existing_ids = ["101", "102", "103"]` | Already saved student IDs list mein store hain. |
+| 3 | `student_id = input("Enter student ID: ").strip()` | User se ID li aur extra spaces remove kiye. |
+| 5 | `if student_id == "":` | Empty input check hota hai. |
+| 6 | `print("Student ID cannot be empty.")` | Empty ID ke liye error message. |
+| 7 | `elif student_id in existing_ids:` | Check karta hai ki ID pehle se list mein hai ya nahi. |
+| 8 | `print("Student ID already exists.")` | Duplicate ID ke liye message. |
+| 9 | `else:` | Agar ID empty nahi aur duplicate nahi, toh valid hai. |
+| 10 | `print("Student ID is valid.")` | Valid ID message show hota hai. |
+
+Why useful:
+
+Capstone project mein duplicate records avoid karne ke liye validation important hai.
+
+---
+
+## Final Revision
+
+| Module | Key Point |
+|---|---|
+| Module 9 | File handling data permanently store karta hai |
+| Module 10 | Exception handling program crash hone se bachata hai |
+| Module 11 | Modules code ko organize aur reuse karne mein help karte hain |
+| Module 12 | OOP real-world entities ko classes and objects mein model karta hai |
+| Module 13 | Automation repetitive tasks ko fast banata hai |
+| Module 14 | Python email, SMS aur WhatsApp notifications send kar sakta hai |
+| Module 15 | Capstone project previous concepts ko combine karta hai |
+
+Happy Coding.
